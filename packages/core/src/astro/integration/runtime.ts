@@ -35,6 +35,34 @@ export interface PluginDashboardWidget {
 }
 
 /**
+ * Portable Text block type definition (copied from plugins/types to avoid circular deps)
+ */
+export interface PluginPortableTextBlock {
+	type: string;
+	label: string;
+	icon?: string;
+	description?: string;
+	placeholder?: string;
+	fields?: Array<{
+		name: string;
+		label: string;
+		type: string;
+		required?: boolean;
+		placeholder?: string;
+		options?: Array<{ label: string; value: string }>;
+	}>;
+}
+
+/**
+ * Field widget type definition (copied from plugins/types to avoid circular deps)
+ */
+export interface PluginFieldWidget {
+	name: string;
+	label: string;
+	fieldTypes: string[];
+}
+
+/**
  * Plugin descriptor - returned by plugin factory functions
  *
  * Contains all static metadata needed for manifest and admin UI,
@@ -95,6 +123,10 @@ export interface PluginDescriptor<TOptions = Record<string, unknown>> {
 	adminPages?: PluginAdminPage[];
 	/** Dashboard widgets */
 	adminWidgets?: PluginDashboardWidget[];
+	/** Portable Text block types this plugin provides for the rich text editor */
+	portableTextBlocks?: PluginPortableTextBlock[];
+	/** Field widget types this plugin provides for custom field editing */
+	fieldWidgets?: PluginFieldWidget[];
 
 	// === Sandbox-specific fields (for sandboxed plugins) ===
 
